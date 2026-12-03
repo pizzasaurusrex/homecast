@@ -136,7 +136,9 @@ func runServer(ctx context.Context, stderr io.Writer, srv *http.Server, listener
 		if err := sup.Stop(bridgeStopGrace); err != nil {
 			fmt.Fprintf(stderr, "homecast: supervisor stop: %v\n", err)
 		}
-		<-serveErr
+		if err := <-serveErr; err != nil {
+			fmt.Fprintf(stderr, "homecast: http serve: %v\n", err)
+		}
 		return nil
 	case err := <-serveErr:
 		// Server exited on its own (bind failure, etc.). Still tear down the
