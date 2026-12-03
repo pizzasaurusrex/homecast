@@ -38,7 +38,7 @@ jobs:
           build_one linux arm   7   linux-armv7
           (cd dist && sha256sum * > SHA256SUMS)
       - name: release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: |
             dist/homecast-*
